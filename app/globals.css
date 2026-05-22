@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  /* newsprint-broadsheet: newsprint cream, ink black, broadsheet red */
+  --background: oklch(0.945 0.012 92);
+  --surface: oklch(0.975 0.01 92);
+  --surface-2: oklch(0.91 0.014 90);
+  --ink: oklch(0.2 0.012 60);
+  --ink-soft: oklch(0.4 0.012 62);
+  --faint: oklch(0.54 0.012 70);
+  --accent: oklch(0.52 0.2 27);
+  --accent-deep: oklch(0.45 0.19 27);
+  --on-accent: oklch(0.97 0.01 92);
+  --border: oklch(0.82 0.012 86);
+  --border-ink: oklch(0.2 0.012 60);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --color-border-ink: var(--border-ink);
+  --font-sans: var(--font-sans);
+}
+
+html {
+  background: var(--background) !important;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background) !important;
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.d1 {
+  animation-delay: 0.06s;
+}
+.d2 {
+  animation-delay: 0.12s;
+}
+.d3 {
+  animation-delay: 0.18s;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
